@@ -8,8 +8,13 @@ updates:
     directory: "/.clusterfuzzlite"
     schedule:
       interval: "weekly"
+      day: "monday"
     commit-message:
       prefix: "docker"
+    groups:
+      docker-all:
+        patterns:
+          - "*"
 
   # ------------------------------------------------------------
   # Conan, hash-pinned in packaging/requirements-conan.txt.
@@ -20,8 +25,13 @@ updates:
     directory: "/packaging"
     schedule:
       interval: "weekly"
+      day: "monday"
     commit-message:
       prefix: "pip"
+    groups:
+      pip-all:
+        patterns:
+          - "*"
 
   # ------------------------------------------------------------
   # Actions pinned by commit SHA across all workflows in
@@ -32,9 +42,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
     commit-message:
       prefix: "ci"
     groups:
-      codeql-action:
+      actions-all:
         patterns:
-          - "github/codeql-action/*"
+          - "*"
